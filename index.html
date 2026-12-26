@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff7e5">
+<title>Jam Swap</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#38251f;background-color:#fff9ec;background-image:linear-gradient(90deg,#e59a6020 50%,transparent 50%),linear-gradient(#e59a6020 50%,transparent 50%);background-size:34px 34px;font:600 16px system-ui;text-align:center}
+main{width:min(100%,466px);margin:auto;min-height:100svh;background:#fff9ec;box-shadow:0 0 35px #643b251a;padding:clamp(14px,4svh,44px) 16px;display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,2.6svh,26px)}
+header,footer,.stats{display:flex;align-items:center;justify-content:space-between}
+h1{margin:0;font:bold italic clamp(35px,11vw,50px) Georgia;letter-spacing:-2px;color:#b72c40;text-shadow:1px 2px #ffc897}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;background:#fffdf6;border:2px solid;border-radius:16px;padding:10px 14px;box-shadow:0 3px #38251f}
+button:active{transform:translateY(2px);box-shadow:none}
+header button{border-radius:50%;width:44px;height:44px;padding:0;font-size:21px}
+p{margin:0;font-size:15px}
+.stats{background:#f9edd8;border-radius:18px;padding:11px 0}
+.stats div{width:33%;font-size:21px}
+.stats div+div{border-left:1px solid #d9c6a9}
+small{display:block;text-transform:uppercase;font:bold 11px system-ui;letter-spacing:1.5px;color:#805e50;margin-bottom:3px}
+#board{position:relative;aspect-ratio:1;width:min(100%,53svh);margin:auto auto 0;margin-top:0;background:#ffe2ae;border:3px solid;border-radius:30px;box-shadow:0 6px #a46a40,0 9px #38251f,inset 0 0 0 6px #ffefcc}
+svg{display:block;width:100%}
+.spot{position:absolute;width:22%;aspect-ratio:1;padding:0;background:none;border:none;box-shadow:none;translate:-50% -50%;border-radius:50%;display:grid;place-items:center}
+.spot:active{transform:none}
+.spot svg{filter:drop-shadow(0 4px 0 #67341f44);transition:transform .18s}
+.selected svg{transform:translateY(-9%) rotate(-7deg) scale(1.1)}
+.target:before{display:grid;place-items:center;content:attr(data-tip);width:52%;height:52%;background:#ecffcf;border:3px dashed #39703d;border-radius:50%}
+#status{font-size:14px;color:#765343;min-height:21px;margin-top:5px}
+footer{gap:10px}
+footer button{flex:1;padding:12px 0;font-size:15px}
+.primary{background:#b82c43;color:white;border-color:#38251f}
+button:disabled{opacity:.45}
+dialog{background:#fff9ec;color:inherit;border-radius:24px;width:min(90%,350px);padding:24px}
+dialog::backdrop{background:#321f1d88}
+dialog p{line-height:1.6;margin-bottom:20px}
+h2{margin:0 0 12px;font:bold italic 32px Georgia}
+</style>
+<main>
+<header><button id="reset" aria-label="Restart">↻</button><h1>Jam Swap</h1><button id="help" aria-label="How to play">?</button></header>
+<p>Move lemons left and strawberries right.</p>
+<section class="stats"><div><small>Moves</small><span id="moves"></span></div><div><small>Minimum</small><span id="minimum"></span></div><div><small>Best</small><span id="best"></span></div></section>
+<div id="board">
+<svg viewBox="0 0 400 400" aria-hidden="true">
+<path d="M50 52V348L200 52 350 348V52M50 200H350" fill="none" stroke="#845637" stroke-width="5" stroke-linejoin="round"/>
+<g id="dots"></g>
+</svg>
+</div>
+<p id="status" aria-live="polite"></p>
+<footer><button id="undo">↶ Undo</button><button id="hint">✧ Hint</button><button class="primary" id="again">New game</button></footer>
+</main>
+<dialog id="modal"><h2></h2><p></p><button class="primary">Got it</button></dialog>
+<script src="game.js"></script>
+</html>
